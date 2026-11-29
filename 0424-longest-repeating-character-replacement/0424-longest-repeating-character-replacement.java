@@ -11,7 +11,7 @@ class Solution {
             map.put(rch,map.getOrDefault(rch,0)+1);
             maxFreq=Math.max(maxFreq,map.get(rch));
 
-            if((right-left+1)-maxFreq>k){
+            while((right-left+1)-maxFreq>k){
                 map.put(s.charAt(left),map.getOrDefault(s.charAt(left),0)-1);
                 left++;
             }
