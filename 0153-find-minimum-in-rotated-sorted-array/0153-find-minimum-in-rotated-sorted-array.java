@@ -6,8 +6,9 @@ class Solution {
         while(low<high){
             int mid=low+(high-low)/2;
 
-            if(nums[mid]>nums[high])low=mid+1;
-            else high=mid;
+            if(nums[mid]>nums[high]){
+                low=mid+1;
+            }else high=mid;
         }
 
         return nums[low];
