@@ -27,8 +27,8 @@ class Solution {
             if (total + weight > maxWeight) {
                 day++;
                 total = weight;
-            }else{
-                total+=weight;
+            } else {
+                total += weight;
             }
         }
 
