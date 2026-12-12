@@ -478,4 +478,8 @@ Collection of LeetCode questions to ace the coding interview! - Created using [L
 |  |
 | ------- |
 | [0239-sliding-window-maximum](https://github.com/Adarsh-Melath/LeetCode/tree/master/0239-sliding-window-maximum) |
+## Bracket Sequences
+|  |
+| ------- |
+| [0020-valid-parentheses](https://github.com/Adarsh-Melath/LeetCode/tree/master/0020-valid-parentheses) |
 <!---LeetCode Topics End-->
