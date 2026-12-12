@@ -1,15 +1,18 @@
 class Solution {
     public boolean isValid(String s) {
-        return brute(s);
-    }
-
-    public static boolean brute(String s) {
-        while (s.contains("()") || s.contains("{}") || s.contains("[]")) {
-            s = s.replace("()", "");
-            s = s.replace("{}", "");
-            s = s.replace("[]", "");
+        Map<Character, Character> kv = Map.of(')', '(', '}', '{', ']', '[');
+        Stack<Character> stack = new Stack<>();
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            if (!stack.isEmpty() && kv.containsKey(ch)) {
+                char topV = stack.pop();
+                if (kv.get(ch) != topV)
+                    return false;
+            } else {
+                stack.push(ch);
+            }
         }
 
-        return s.isEmpty();
+        return stack.isEmpty();
     }
 }
