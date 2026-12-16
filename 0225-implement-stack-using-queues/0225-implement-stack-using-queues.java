@@ -1,27 +1,33 @@
 class MyStack {
-    Deque<Integer> stack;
+    Deque<Integer> stack1;
+    Deque<Integer> stack2;
 
     int lastElement = 0;
 
     public MyStack() {
-        stack = new ArrayDeque<>();
+        stack1 = new ArrayDeque<>();
+        stack2 = new ArrayDeque<>();
     }
 
     public void push(int x) {
         lastElement = x;
-        stack.offer(x);
+        stack1.offer(x);
     }
 
     public int pop() {
-        int size = stack.size();
+        int size = stack1.size();
 
         for (int i = 0; i < size - 1; i++) {
-            int fElement = stack.poll();
-            stack.offer(fElement);
+            int fElement = stack1.poll();
+            stack2.offer(fElement);
             lastElement = fElement;
         }
+        int removedElement = stack1.poll();
+        Deque temp = stack1;
+        stack1 = stack2;
+        stack2 = temp;
 
-        return stack.poll();
+        return removedElement;
     }
 
     public int top() {
@@ -29,7 +35,7 @@ class MyStack {
     }
 
     public boolean empty() {
-        return stack.isEmpty();
+        return stack1.isEmpty();
     }
 }
 
