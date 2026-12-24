@@ -6,15 +6,11 @@ class Solution {
 
         for (int i = 0; i < n; i++) {
             int element = temperatures[i];
-            if (i < 1)
-                stack.push(i);
-            else{
-                while(!stack.isEmpty()&&(element>temperatures[stack.peek()])){
-                    result[stack.peek()]=i-stack.peek();
-                    stack.pop();
-                }
-                stack.push(i);
+            while (!stack.isEmpty() && (element > temperatures[stack.peek()])) {
+                result[stack.peek()] = i - stack.peek();
+                stack.pop();
             }
+            stack.push(i);
         }
         return result;
     }
