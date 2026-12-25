@@ -1,45 +1,28 @@
 class Solution {
     public int[] asteroidCollision(int[] asteroids) {
         Stack<Integer> stack = new Stack<>();
-        for (int currentAsteroid : asteroids) {
-            if (currentAsteroid > 0) {
-                stack.push(currentAsteroid);
+        for (int asteroid : asteroids) {
+            if (asteroid > 0) {
+                stack.push(asteroid);
             } else {
-                while (!stack.isEmpty() && stack.peek() > 0 && stack.peek() < -currentAsteroid) {
+                while (!stack.isEmpty() && stack.peek()>0&&stack.peek() < -asteroid) {
                     stack.pop();
                 }
 
                 if (stack.isEmpty() || stack.peek() < 0) {
-                    stack.push(currentAsteroid);
+                    stack.push(asteroid);
                 }
 
-                if (stack.peek() == -currentAsteroid) {
+                if (stack.peek() == -asteroid) {
                     stack.pop();
                 }
             }
         }
-
-        System.out.println(stack);
-
-        int index = stack.size() - 1;
-        int[] result = new int[stack.size()];
-        while (!stack.isEmpty()) {
-            result[index--] = stack.pop();
+        int size = stack.size();
+        int result[] = new int[size];
+        for (int index = size - 1; index >= 0; index--) {
+            result[index] = stack.pop();
         }
         return result;
     }
 }
-// if (stack.isEmpty()) {
-//     stack.push(currentAsteroid);
-//     continue;
-// }
-// if (stack.peek() > 0 && currentAsteroid < 0) {
-//     while (!stack.isEmpty() && (Math.abs(stack.peek()) <= Math.abs(currentAsteroid))) {
-//         stack.pop();
-//     }
-//     if (stack.isEmpty()) {
-//         stack.push(currentAsteroid);
-//     }
-// } else {
-//     stack.push(currentAsteroid);
-// }
