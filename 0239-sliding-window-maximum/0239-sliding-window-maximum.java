@@ -1,9 +1,9 @@
 class Solution {
     public int[] maxSlidingWindow(int[] nums, int k) {
-        Deque<Integer> dq = new ArrayDeque<>();
-        int n = nums.length;
+        int n = nums.length ;
         int[] result = new int[n - k + 1];
-        int resultIndex = 0;
+        int index = 0;
+        Deque<Integer> dq = new ArrayDeque<>();
 
         for (int i = 0; i < n; i++) {
             if (!dq.isEmpty() && dq.peek() < i - k + 1) {
@@ -14,10 +14,10 @@ class Solution {
                 dq.pollLast();
             }
 
-            dq.offerLast(i);
+            dq.offer(i);
 
             if (i >= k - 1) {
-                result[resultIndex++] = nums[dq.peek()];
+                result[index++] = nums[dq.peek()];
             }
         }
         return result;
